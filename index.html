@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英文名推荐工具：按中文名拼音、性格与风格起名 | 留学生网</title>
+<meta name="description" content="留学生网英文名推荐：输入中文名或拼音，结合性格与风格偏好，推荐 8–12 个好读、不俗气、适合留学与国际职场的英文名，附含义出处、发音与推荐理由。纯前端计算，输入不上传。">
+
+<meta property="og:title" content="英文名推荐工具 | 留学生网">
+<meta property="og:description" content="按中文名拼音、性格与风格，推荐好读不俗气的英文名，附含义、发音与理由。">
+<meta property="og:type" content="website">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:#f4f6fb;color:#17233b;line-height:1.6}
+a{color:#1457d9;text-decoration:none}
+.hero{background:linear-gradient(135deg,#0b2a5b 0%,#123a7a 55%,#1457d9 130%);color:#fff;padding:34px 16px 30px}
+.hero-inner{max-width:1080px;margin:0 auto}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:42px;height:42px;border-radius:11px;background:#fff;color:#0b2a5b;display:grid;place-items:center;font-weight:800;font-size:20px;flex:0 0 auto}
+.brand{font-weight:700;font-size:17px}
+.brand small{display:block;font-weight:400;font-size:12px;color:#bcd2f5}
+.top nav{margin-left:auto;display:flex;gap:16px;font-size:14px}
+.top nav a{color:#dbe7fb}
+h1{font-size:32px;line-height:1.25;margin:0 0 10px}
+.lead{margin:0;max-width:680px;color:#d3e1f8;font-size:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 14px 52px}
+.card{background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:20px;margin:0 0 16px;box-shadow:0 2px 10px rgba(11,42,91,.05)}
+.card h2{margin:0 0 6px;font-size:19px}
+.card .desc{color:#5b6b84;margin:0 0 14px;font-size:14px}
+label.lab{display:block;font-weight:700;margin:16px 0 8px;font-size:15px}
+label.lab:first-of-type{margin-top:0}
+input[type=text]{width:100%;padding:13px 14px;border:1px solid #ccd6e6;border-radius:11px;font-size:16px;background:#fff;color:#17233b}
+input[type=text]:focus{outline:2px solid #1457d9;outline-offset:1px;border-color:#1457d9}
+.hint{color:#71809a;font-size:13px;margin:6px 0 0}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.chip{padding:9px 18px;border:1px solid #ccd6e6;border-radius:999px;background:#fff;color:#33415c;font-size:15px;cursor:pointer;font-family:inherit}
+.seg button.on,.chip.on{background:#1457d9;color:#fff;border-color:#1457d9;font-weight:700}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{padding:13px 28px;border:0;border-radius:11px;background:#1457d9;color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn:hover{background:#0f47b4}
+.btn.ghost{background:#fff;color:#1457d9;border:1px solid #1457d9;font-weight:600}
+.privacy{color:#5b6b84;font-size:13px;margin:14px 0 0}
+#results{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:14px}
+.name-card{background:#fff;border:1px solid #e3e9f4;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:7px}
+.name-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.name-head .nm{font-size:28px;font-weight:800;color:#0b2a5b;letter-spacing:.2px}
+.name-head .rank{color:#98a7bf;font-size:13px}
+.pron{color:#5b6b84;font-size:14px}
+.meaning{font-size:15px}
+.why{background:#eef4ff;border-radius:10px;padding:10px 12px;font-size:14px;color:#24406e}
+.pop{color:#5b6b84;font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:#eaf1ff;color:#1457d9}
+.tag.style{background:#eef3ea;color:#3f6b2f}
+.card-actions{margin-top:auto;padding-top:6px;display:flex;gap:8px}
+.mini{padding:7px 14px;border:1px solid #ccd6e6;border-radius:8px;background:#fff;color:#33415c;font-size:13px;cursor:pointer;font-family:inherit}
+.mini:hover{border-color:#1457d9;color:#1457d9}
+.note{background:#fff7e6;border:1px solid #f0d9a0;color:#6b5310;border-radius:16px;padding:18px 20px;margin:0 0 16px;font-size:15px}
+.note h2{margin:0 0 8px;font-size:17px;color:#5c470d}
+.note p{margin:6px 0}
+.seo p{color:#33415c;font-size:15px;margin:8px 0}
+.seo h3{margin:16px 0 6px;font-size:16px}
+footer{color:#71809a;font-size:13px;text-align:center;padding:8px 14px 34px}
+footer a{color:#5b6b84}
+@media(max-width:640px){
+  h1{font-size:25px}
+  .hero{padding:24px 14px 24px}
+  .top nav{display:none}
+  .card{padding:16px}
+  .grid{grid-template-columns:1fr}
+  .btn{flex:1}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero-inner">
+    <div class="top">
+      <a class="logo" href="https://www.lxs.net/" aria-label="留学生网首页">留</a>
+      <div class="brand">留学生网<small>lxs.net · 出国留学社区</small></div>
+      <nav>
+        <a href="https://www.lxs.net/">首页</a>
+        <a href="https://www.lxs.net/cases.php">案例库</a>
+        <a href="https://www.lxs.net/mentors">找学长</a>
+      </nav>
+    </div>
+    <h1>英文名推荐：取一个好读、不俗气的名字</h1>
+    <p class="lead">填中文名或拼音，选性格和风格，我们从 138 个精选名字里按发音亲近度、性格与场合匹配，挑 8–12 个给你——每个都附含义出处、发音和推荐理由。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-label="英文名推荐表单">
+    <h2>你的情况</h2>
+    <p class="desc">中文名用来找发音相近的英文名，方便同学和老师记住你；不填也可以，只按性格和风格推荐。</p>
+
+    <label class="lab" for="cnName">中文名或拼音</label>
+    <input type="text" id="cnName" placeholder="例如：李晓明，或 li xiaoming" autocomplete="off" maxlength="40">
+    <p class="hint">支持汉字和拼音混填。常见汉字会自动转拼音；生僻字识别不了时，直接补写拼音即可。</p>
+
+    <label class="lab">性别</label>
+    <div class="seg" id="genderSeg" role="group" aria-label="性别">
+      <button type="button" data-v="f">女</button>
+      <button type="button" data-v="m">男</button>
+      <button type="button" data-v="n" class="on">中性</button>
+    </div>
+
+    <label class="lab">性格（可多选）</label>
+    <div class="chips" id="traitChips"></div>
+
+    <label class="lab">风格偏好</label>
+    <div class="chips" id="styleChips"></div>
+
+    <div class="actions">
+      <button type="button" class="btn" id="goBtn">生成推荐</button>
+      <button type="button" class="btn ghost" id="moreBtn" style="display:none">换一批</button>
+    </div>
+    <p class="privacy">隐私说明：本工具纯前端计算，你填的姓名只在你自己的浏览器里处理，不上传、不保存、不用于任何统计。</p>
+  </section>
+
+  <section id="results" aria-live="polite">
+    <div class="card">
+      <h2 id="resultTitle">为你推荐</h2>
+      <p class="desc" id="resultDesc"></p>
+      <div class="grid" id="resultGrid"></div>
+    </div>
+  </section>
+
+  <section class="note">
+    <h2>我们刻意避开的名字</h2>
+    <p>Candy、Apple、Princess、Kitty 这类词在英语母语者听来更像昵称或商品名，写进简历和正式邮件容易显得不严肃；Kevin、Linda、Gary、Deborah 等名字本身没问题，但在英美多是上一代人的常用名，年轻人用会带年代感。本工具的名字库不收录这类选择，优先好读、拼写不易错、放在课堂和职场都不违和的名字。</p>
+  </section>
+
+  <section class="card seo">
+    <h2>英文名怎么选，才不踩坑</h2>
+    <h3>先保证别人叫得出来</h3>
+    <p>留学场景里，名字每天要被同学、教授和面试官念出来。拼写和发音对应关系越直观越好：比如 Clara、Lucas、Mia 几乎不会被念错；而带生僻拼写的名字，每次自我介绍都要多解释一遍。上面的推荐都标了音标和近似读法，选之前先自己念三遍，顺口再定。</p>
+    <h3>和中文名有点联系，更容易被记住</h3>
+    <p>英文名与中文名的拼音首字母或音节相近时，别人更容易把两个名字对应起来，你自己也更有认同感。本工具会优先考虑这种发音亲近度，但不会为了谐音硬凑怪名字——性格和风格匹配权重同样重要。</p>
+    <h3>想好使用场合</h3>
+    <p>课堂和社交场合，现代、简洁的名字更亲切；申请实习、写简历和正式邮件时，经典或国际职场风格的名字更稳妥。拿不准就选经典款：Alice、Grace、James、Daniel 这类名字几十年不过时，换城市换行业都不用改名。</p>
+    <h3>避开“网名感”</h3>
+    <p>把食物、动物、奢侈品词或形容词直接当名字（Apple、Tiger、Princess、Happy），在海外很容易被当成玩笑或网名。正式场合请用真正的 given name，昵称留给朋友之间用。</p>
+  </section>
+</main>
+
+<footer>
+  <a href="https://www.lxs.net/">留学生网首页</a> · <a href="https://www.lxs.net/cases.php">案例库</a> · <a href="https://www.lxs.net/mentors">找学长</a>
+  <div style="margin-top:6px">名字含义与流行度为编辑整理，供选名参考；正式文件请与护照拼音保持一致。</div>
+</footer>
+
+<script>
+"use strict";
+/* 名字库：[名字, 性别 f/m/n, 发音, 含义出处, 性格标签, 风格标签, 流行度说明] */
+var NAMES = [
+["Ava","f","/ˈeɪvə/ AY-və","拉丁语源，常解作“生命、鸟”，简洁明亮","阳光 温柔","现代 简洁","近年很热门，撞名率偏高"],
+["Amelia","f","/əˈmiːliə/ ə-MEE-lee-ə","日耳曼语源，意为“勤勉、努力”","沉稳 独立","经典 国际职场","欧美持续热门，接受度高"],
+["Audrey","f","/ˈɔːdri/ AW-dree","古英语，意为“高贵的力”","沉稳 文艺","经典 国际职场","经典耐看，不易过时"],
+["Alice","f","/ˈælɪs/ AL-iss","日耳曼语源，意为“高贵”","理性 文艺","经典 简洁 国际职场","百年经典，几乎不会念错"],
+["Anna","f","/ˈænə/ AN-ə","希伯来语源，意为“恩典”","温柔 沉稳","经典 简洁 国际职场","多国通用，拼读最省事"],
+["Aria","f","/ˈɑːriə/ AH-ree-ə","意大利语“咏叹调”，也有“空气”之意","文艺 外向","现代 小众","近年走红，偏文艺气质"],
+["Chloe","f","/ˈkloʊi/ KLOH-ee","希腊语，意为“新芽、初绽”","阳光 外向","现代","英美常用，亲切好记"],
+["Clara","f","/ˈklærə/ KLAIR-ə","拉丁语，意为“明亮、清晰”","理性 温柔","经典 简洁 国际职场","稳步回潮，职场友好"],
+["Elena","f","/ɪˈleɪnə/ eh-LAY-nə","希腊语源，意为“光辉”","文艺 独立","经典 国际职场","欧洲多国通用，气质感强"],
+["Ella","f","/ˈelə/ EL-ə","日耳曼语源，意为“仙女、光”","阳光 温柔","现代 简洁","热门简洁款，撞名偏多"],
+["Emma","f","/ˈemə/ EM-ə","日耳曼语源，意为“完整、普遍”","温柔 沉稳","经典 简洁","英美榜首常客，撞名率高"],
+["Evelyn","f","/ˈevəlɪn/ EV-ə-lin","古英语，意为“被渴望的”","文艺 沉稳","经典 现代","复古回潮，气质优雅"],
+["Fiona","f","/fiˈoʊnə/ fee-OH-nə","盖尔语，意为“白色、公平”","独立 文艺","小众 经典","不算常见，辨识度好"],
+["Grace","f","/ɡreɪs/ GRAYSS","拉丁语，意为“优雅、恩典”","温柔 沉稳","经典 简洁 国际职场","经典款，正式场合稳妥"],
+["Hannah","f","/ˈhænə/ HAN-ə","希伯来语，意为“恩典”","温柔 理性","经典 国际职场","稳定常用，回文拼写好记"],
+["Hazel","f","/ˈheɪzəl/ HAY-zəl","古英语“榛树”，自然意象","文艺 独立","现代 小众","近年上升，自然系气质"],
+["Iris","f","/ˈaɪrɪs/ EYE-riss","希腊语“彩虹”，也是鸢尾花","文艺 独立","小众 简洁","小众但好读，画面感强"],
+["Ivy","f","/ˈaɪvi/ EYE-vee","古英语“常春藤”，象征忠诚","独立 阳光","现代 简洁 小众","短小好记，近年走红"],
+["Julia","f","/ˈdʒuːliə/ JOO-lee-ə","拉丁语源，罗马氏族名","理性 沉稳","经典 国际职场","多国通用，职场接受度高"],
+["June","f","/dʒuːn/ JOON","源自罗马女神朱诺，也指六月","温柔 文艺","简洁 小众 经典","短名复古，清爽不撞名"],
+["Kate","f","/keɪt/ KAYT","Katherine 的简洁形式，意为“纯洁”","独立 理性","简洁 国际职场 经典","干练利落，职场感强"],
+["Laura","f","/ˈlɔːrə/ LOR-ə","拉丁语“月桂”，象征荣誉","沉稳 理性","经典 国际职场","经典常用，不易出错"],
+["Leah","f","/ˈliːə/ LEE-ə","希伯来语，意为“疲倦”或“野牛”","温柔 文艺","经典 简洁","发音柔和，拼写简单"],
+["Lily","f","/ˈlɪli/ LIL-ee","拉丁语“百合”，象征纯洁","温柔 阳光","经典 简洁","亲切常用，略偏热门"],
+["Lucy","f","/ˈluːsi/ LOO-see","拉丁语，意为“光”","阳光 外向","经典 简洁","明亮亲切，老少都好念"],
+["Luna","f","/ˈluːnə/ LOO-nə","拉丁语“月亮”","文艺 独立","现代 小众","近年热门，梦幻感强"],
+["Maya","f","/ˈmaɪə/ MY-ə","多语源，希腊语意为“母亲”","独立 温柔","现代 国际职场","多文化通用，好读好记"],
+["Mia","f","/ˈmiːə/ MEE-ə","Maria 的简短形式，意为“我的”","阳光 外向","现代 简洁","全球热门，撞名率偏高"],
+["Nora","f","/ˈnɔːrə/ NOR-ə","源自 Honora/Eleanor，意为“荣誉、光”","沉稳 独立","经典 简洁 现代","复古简洁，近年回潮"],
+["Olivia","f","/əˈlɪviə/ ə-LIV-ee-ə","拉丁语“橄榄树”，象征和平","温柔 外向","经典 现代","英美榜首常客，撞名率高"],
+["Ruby","f","/ˈruːbi/ ROO-bee","拉丁语“红宝石”","外向 阳光","现代 小众","复古宝石名，活泼醒目"],
+["Sarah","f","/ˈseərə/ SAIR-ə","希伯来语，意为“公主、高贵女性”","沉稳 温柔","经典 国际职场","经典稳妥，几乎零误读"],
+["Sofia","f","/soʊˈfiːə/ soh-FEE-ə","希腊语，意为“智慧”","理性 文艺","经典 国际职场 现代","全球通用，知性气质"],
+["Stella","f","/ˈstelə/ STEL-ə","拉丁语“星星”","独立 文艺","现代 小众","明亮有辨识度，不烂大街"],
+["Violet","f","/ˈvaɪələt/ VY-ə-lət","拉丁语“紫罗兰”","文艺 温柔","经典 小众","复古花名，气质独特"],
+["Vivian","f","/ˈvɪviən/ VIV-ee-ən","拉丁语，意为“生机勃勃”","外向 独立","经典 国际职场","干练有活力，职场友好"],
+["Zoe","f","/ˈzoʊi/ ZOH-ee","希腊语，意为“生命”","阳光 独立","现代 简洁 小众","短小有力，好记不俗"],
+["Claire","f","/kleər/ KLAIR","法语，意为“明亮、清晰”","理性 独立","经典 简洁 国际职场","法式简洁，职场感强"],
+["Natalie","f","/ˈnætəli/ NAT-ə-lee","拉丁语，意为“诞生”","外向 温柔","经典 国际职场","常用不俗，亲和力强"],
+["Rachel","f","/ˈreɪtʃəl/ RAY-chəl","希伯来语，意为“母羊”","理性 沉稳","经典 国际职场","经典常用，正式场合稳"],
+["Megan","f","/ˈmeɡən/ MEG-ən","威尔士语，意为“珍珠”","阳光 独立","现代 国际职场","亲切干练，不易念错"],
+["Erin","f","/ˈerɪn/ AIR-in","爱尔兰语“爱尔兰”诗意称呼","独立 文艺","小众 简洁","小众清爽，拼读简单"],
+["Alison","f","/ˈælɪsən/ AL-iss-ən","日耳曼语源，意为“高贵”","理性 沉稳","经典 国际职场","稳重知性，职场友好"],
+["Serena","f","/səˈriːnə/ sə-REE-nə","拉丁语，意为“宁静、晴朗”","沉稳 温柔","经典 小众","从容大气，辨识度好"],
+["Diana","f","/daɪˈænə/ dy-AN-ə","拉丁语，罗马月亮与狩猎女神","独立 沉稳","经典 国际职场","经典大气，正式感强"],
+["Helen","f","/ˈhelən/ HEL-ən","希腊语，意为“火炬、光”","理性 沉稳","经典 国际职场","经典知性，不追潮流"],
+["Naomi","f","/neɪˈoʊmi/ nay-OH-mee","希伯来语，意为“愉悦”","温柔 独立","经典 小众 国际职场","国际通用，气质温和"],
+["Esther","f","/ˈestər/ ESS-tər","波斯/希伯来语源，意为“星”","沉稳 文艺","经典 小众","复古沉稳，少撞名"],
+["Lydia","f","/ˈlɪdiə/ LID-ee-ə","希腊语源，古地名吕底亚","文艺 理性","经典 小众","古典文艺，近年回潮"],
+["Miriam","f","/ˈmɪriəm/ MEER-ee-əm","希伯来语，Mary 的古老形式","沉稳 温柔","经典 小众","古典庄重，少撞名"],
+["Phoebe","f","/ˈfiːbi/ FEE-bee","希腊语，意为“明亮、纯洁”","阳光 文艺","小众 经典","明亮独特，拼写需记一次"],
+["Cora","f","/ˈkɔːrə/ KOR-ə","希腊语，意为“少女”","独立 温柔","小众 简洁 现代","复古短名，清爽好读"],
+["Elsie","f","/ˈelsi/ EL-see","Elizabeth 的昵称形式","温柔 阳光","小众 经典","复古亲切，少撞名"],
+["Margot","f","/ˈmɑːrɡoʊ/ MAHR-goh","法语，Margaret 的简洁形式，意为“珍珠”","独立 文艺","小众 现代 国际职场","法式时髦，辨识度高"],
+["Aaron","m","/ˈeərən/ AIR-ən","希伯来语源，意为“高山、被高举”","沉稳 理性","经典 国际职场","经典常用，拼读稳定"],
+["Adam","m","/ˈædəm/ AD-əm","希伯来语，意为“人、土地”","沉稳 独立","经典 简洁 国际职场","多文化通用，极好记"],
+["Adrian","m","/ˈeɪdriən/ AY-dree-ən","拉丁语源，源自亚得里亚海","文艺 理性","经典 国际职场 小众","知性沉稳，少撞名"],
+["Alan","m","/ˈælən/ AL-ən","凯尔特语源，意为“英俊、和谐”","理性 沉稳","经典 简洁 国际职场","简洁稳重，职场友好"],
+["Albert","m","/ˈælbərt/ AL-bərt","日耳曼语，意为“高贵明亮”","理性 沉稳","经典 国际职场","经典庄重，学术感强"],
+["Andrew","m","/ˈændruː/ AN-droo","希腊语，意为“勇敢、男子气概”","外向 沉稳","经典 国际职场","经典常用，亲和力强"],
+["Anthony","m","/ˈænθəni/ AN-thə-nee","拉丁语源，罗马氏族名","沉稳 独立","经典 国际职场","正式大气，可昵称 Tony"],
+["Arthur","m","/ˈɑːrθər/ AHR-thər","凯尔特语源，意为“熊”或“高贵”","沉稳 文艺","经典 小众","复古骑士感，近年回潮"],
+["Benjamin","m","/ˈbendʒəmɪn/ BEN-jə-min","希伯来语，意为“右手之子”","理性 温柔","经典 国际职场","正式全称，日常可叫 Ben"],
+["Brian","m","/ˈbraɪən/ BRY-ən","爱尔兰语，意为“高贵、力量”","外向 阳光","经典 国际职场","亲切常用，不易念错"],
+["Caleb","m","/ˈkeɪləb/ KAY-ləb","希伯来语，意为“忠诚、全心”","沉稳 独立","现代 小众","近年常用，沉稳可靠感"],
+["Charles","m","/tʃɑːrlz/ CHARLZ","日耳曼语，意为“自由的人”","沉稳 理性","经典 国际职场","经典正式，可昵称 Charlie"],
+["Daniel","m","/ˈdænjəl/ DAN-yəl","希伯来语，意为“神是我的审判者”","理性 沉稳","经典 国际职场","全球通用，零误读"],
+["David","m","/ˈdeɪvɪd/ DAY-vid","希伯来语，意为“被爱的人”","沉稳 温柔","经典 国际职场","经典稳妥，场合全覆盖"],
+["Dylan","m","/ˈdɪlən/ DIL-ən","威尔士语，意为“大海之子”","文艺 独立","现代 小众","文艺感强，拼读简单"],
+["Edward","m","/ˈedwərd/ ED-wərd","古英语，意为“财富的守护者”","沉稳 理性","经典 国际职场","经典正式，可昵称 Ed/Ted"],
+["Elias","m","/ɪˈlaɪəs/ eh-LY-əs","希腊语源，Elijah 的形式","文艺 沉稳","小众 经典 国际职场","欧洲常用，气质独特"],
+["Eric","m","/ˈerɪk/ AIR-ik","古诺斯语，意为“永恒的统治者”","独立 理性","经典 简洁 国际职场","简洁干练，北欧气质"],
+["Ethan","m","/ˈiːθən/ EE-thən","希伯来语，意为“坚定、持久”","沉稳 独立","现代 国际职场","近年热门，可靠感强"],
+["Evan","m","/ˈevən/ EV-ən","威尔士语，John 的形式，意为“神是恩典”","阳光 温柔","现代 简洁","亲切简洁，好读好记"],
+["Felix","m","/ˈfiːlɪks/ FEE-liks","拉丁语，意为“幸运、幸福”","幽默 阳光","小众 经典 国际职场","寓意好，辨识度高"],
+["George","m","/dʒɔːrdʒ/ JORJ","希腊语，意为“农夫、土地工作者”","沉稳 理性","经典 国际职场","经典庄重，正式感强"],
+["Henry","m","/ˈhenri/ HEN-ree","日耳曼语，意为“家园的统治者”","沉稳 文艺","经典 国际职场","复古回潮，绅士感强"],
+["Isaac","m","/ˈaɪzək/ EYE-zək","希伯来语，意为“他将欢笑”","幽默 理性","经典 小众","寓意欢乐，拼写需记"],
+["Jack","m","/dʒæk/ JAK","John 的传统昵称形式","外向 独立","简洁 经典","短小有力，亲切好记"],
+["James","m","/dʒeɪmz/ JAYMZ","希伯来语源，意为“跟随者”","沉稳 理性","经典 国际职场","百年经典，职场首选之一"],
+["Jason","m","/ˈdʒeɪsən/ JAY-sən","希腊语，意为“治愈者”","外向 阳光","经典 国际职场","常用亲切，不易出错"],
+["Jonathan","m","/ˈdʒɑːnəθən/ JON-ə-thən","希伯来语，意为“神的礼物”","温柔 理性","经典 国际职场","正式全称，可昵称 Jon"],
+["Julian","m","/ˈdʒuːliən/ JOO-lee-ən","拉丁语源，意为“年轻”","文艺 理性","经典 国际职场 小众","知性优雅，少撞名"],
+["Leo","m","/ˈliːoʊ/ LEE-oh","拉丁语“狮子”","外向 独立","现代 简洁 小众","短小有气势，近年走红"],
+["Liam","m","/ˈliːəm/ LEE-əm","爱尔兰语，William 的简短形式","阳光 独立","现代 简洁","英美榜首常客，撞名偏高"],
+["Lucas","m","/ˈluːkəs/ LOO-kəs","拉丁语源，意为“光”","理性 温柔","经典 现代 国际职场","热门但稳妥，可叫 Luke"],
+["Marcus","m","/ˈmɑːrkəs/ MAHR-kəs","拉丁语源，罗马神马尔斯","沉稳 独立","经典 国际职场","大气稳重，正式感强"],
+["Martin","m","/ˈmɑːrtɪn/ MAHR-tin","拉丁语源，意为“战神的”","沉稳 理性","经典 国际职场","多国通用，稳重可靠"],
+["Mason","m","/ˈmeɪsən/ MAY-sən","古英语“石匠”","独立 沉稳","现代","美式常用，硬朗简洁"],
+["Nathan","m","/ˈneɪθən/ NAY-thən","希伯来语，意为“他给予”","理性 温柔","经典 国际职场","稳重亲切，可昵称 Nate"],
+["Noah","m","/ˈnoʊə/ NOH-ə","希伯来语，意为“安息、慰藉”","温柔 沉稳","现代 简洁","近年榜首，撞名率偏高"],
+["Oliver","m","/ˈɑːlɪvər/ OL-iv-ər","拉丁语“橄榄树”，象征和平","文艺 温柔","经典 现代 国际职场","英伦气质，持续热门"],
+["Owen","m","/ˈoʊən/ OH-ən","威尔士语，意为“年轻的战士”","阳光 独立","现代 简洁 小众","简洁好读，少撞名"],
+["Patrick","m","/ˈpætrɪk/ PAT-rik","拉丁语，意为“贵族”","外向 幽默","经典 国际职场","亲切经典，可昵称 Pat"],
+["Peter","m","/ˈpiːtər/ PEE-tər","希腊语，意为“岩石”","沉稳 理性","经典 国际职场","经典稳妥，零误读"],
+["Ryan","m","/ˈraɪən/ RY-ən","爱尔兰语，意为“小国王”","阳光 外向","现代 简洁 国际职场","亲切常用，好读好记"],
+["Samuel","m","/ˈsæmjuəl/ SAM-yoo-əl","希伯来语，意为“神听见了”","沉稳 温柔","经典 国际职场","正式全称，日常可叫 Sam"],
+["Simon","m","/ˈsaɪmən/ SY-mən","希伯来/希腊语源，意为“聆听”","理性 文艺","经典 国际职场 小众","知性沉稳，欧洲常用"],
+["Thomas","m","/ˈtɑːməs/ TOM-əs","阿拉米语，意为“双胞胎”","沉稳 理性","经典 国际职场","经典正式，可昵称 Tom"],
+["Victor","m","/ˈvɪktər/ VIK-tər","拉丁语“胜利者”","独立 沉稳","经典 国际职场","寓意进取，正式感强"],
+["Vincent","m","/ˈvɪnsənt/ VIN-sənt","拉丁语，意为“征服”","文艺 独立","经典 国际职场","艺术气质，可昵称 Vince"],
+["William","m","/ˈwɪljəm/ WIL-yəm","日耳曼语，意为“坚定的守护者”","沉稳 理性","经典 国际职场","百年经典，可昵称 Will"],
+["Zachary","m","/ˈzækəri/ ZAK-ə-ree","希伯来语，意为“神记念”","外向 幽默","现代 国际职场","活泼好记，可昵称 Zach"],
+["Hugo","m","/ˈhjuːɡoʊ/ HYOO-goh","日耳曼语，意为“心智、精神”","文艺 独立","小众 经典 国际职场","欧洲时髦，简洁有格调"],
+["Oscar","m","/ˈɑːskər/ OS-kər","爱尔兰语源，意为“鹿之友”","文艺 幽默","小众 经典","复古文艺，辨识度高"],
+["Miles","m","/maɪlz/ MYLZ","拉丁语源，意为“士兵”","沉稳 文艺","小众 现代 国际职场","爵士气质，简洁好读"],
+["Nolan","m","/ˈnoʊlən/ NOH-lən","爱尔兰语，意为“冠军”","独立 阳光","现代 小众","美式清爽，少撞名"],
+["Gavin","m","/ˈɡævɪn/ GAV-in","威尔士语，意为“白鹰”","外向 独立","现代 小众","硬朗好读，不烂大街"],
+["Alex","n","/ˈælɪks/ AL-iks","希腊语，意为“守护者”，Alexander/Alexandra 通用","独立 外向","简洁 现代 国际职场","中性首选，职场零违和"],
+["Avery","n","/ˈeɪvəri/ AY-və-ree","古英语源，意为“精灵的统治者”","独立 理性","现代 小众","中性时髦，近年上升"],
+["Cameron","n","/ˈkæmərən/ KAM-ə-rən","苏格兰盖尔语姓氏转名","外向 独立","现代 国际职场","中性干练，可昵称 Cam"],
+["Casey","n","/ˈkeɪsi/ KAY-see","爱尔兰语，意为“警醒”","阳光 幽默","现代 简洁","亲切中性，好读好记"],
+["Charlie","n","/ˈtʃɑːrli/ CHAR-lee","Charles/Charlotte 的昵称形式","幽默 外向","现代 简洁","亲切活泼，正式场合可用全称"],
+["Eden","n","/ˈiːdən/ EE-dən","希伯来语，意为“愉悦、乐园”","文艺 温柔","小众 现代","画面感强，中性清新"],
+["Ellis","n","/ˈelɪs/ EL-iss","威尔士语源，意为“仁慈”","文艺 理性","小众 现代","文艺中性，少撞名"],
+["Emerson","n","/ˈemərsən/ EM-ər-sən","古英语“Emery 之子”，文学家姓氏","理性 独立","现代 小众 国际职场","书卷气，职场也稳妥"],
+["Finley","n","/ˈfɪnli/ FIN-lee","盖尔语，意为“白皙的战士”","阳光 独立","现代 小众","清爽中性，可昵称 Finn"],
+["Harper","n","/ˈhɑːrpər/ HAHR-pər","古英语“竖琴手”","文艺 独立","现代","文学气质，近年热门"],
+["Jamie","n","/ˈdʒeɪmi/ JAY-mee","James 的昵称形式","幽默 外向","简洁 现代","亲切随和，社交场合加分"],
+["Jordan","n","/ˈdʒɔːrdən/ JOR-dən","希伯来语源，约旦河名","外向 独立","现代 国际职场","中性经典，运动感强"],
+["Kai","n","/kaɪ/ KY","多语源，夏威夷语意为“海洋”","独立 阳光","简洁 小众 现代","极简好记，国际通用"],
+["Logan","n","/ˈloʊɡən/ LOH-ɡən","苏格兰盖尔语地名转名","独立 沉稳","现代","美式常用，硬朗中性"],
+["Morgan","n","/ˈmɔːrɡən/ MOR-ɡən","威尔士语，意为“海边出生”","理性 独立","现代 国际职场","中性干练，职场友好"],
+["Parker","n","/ˈpɑːrkər/ PAHR-kər","古英语“园丁”姓氏转名","独立 理性","现代 国际职场","姓氏风，干练时髦"],
+["Quinn","n","/kwɪn/ KWIN","爱尔兰语，意为“智慧、首领”","理性 独立","简洁 小众 现代","短小利落，辨识度高"],
+["Reese","n","/riːs/ REESS","威尔士语，意为“热情”","阳光 外向","现代 简洁 小众","简洁明快，好读好记"],
+["Riley","n","/ˈraɪli/ RY-lee","爱尔兰语，意为“勇敢”","阳光 幽默","现代","亲切热门，中性代表"],
+["Robin","n","/ˈrɑːbɪn/ ROB-in","日耳曼语源，也是知更鸟","温柔 文艺","经典 小众","温和经典，少撞名"],
+["Rowan","n","/ˈroʊən/ ROH-ən","盖尔语“花楸树”","文艺 独立","小众 现代","自然系中性，气质独特"],
+["Sage","n","/seɪdʒ/ SAYJ","拉丁语“智者”，也是鼠尾草","理性 文艺","小众 简洁","寓意智慧，清爽独特"],
+["Sam","n","/sæm/ SAM","Samuel/Samantha 通用简短形式","外向 温柔","简洁 经典 国际职场","最省事的中性名，零误读"],
+["Skyler","n","/ˈskaɪlər/ SKY-lər","荷兰语源，意为“学者”","独立 文艺","现代 小众","天空感，拼写需记一次"],
+["Taylor","n","/ˈteɪlər/ TAY-lər","古法语“裁缝”姓氏转名","外向 独立","现代 国际职场","中性经典，职场友好"],
+["Jesse","n","/ˈdʒesi/ JESS-ee","希伯来语，意为“礼物”","温柔 幽默","经典 简洁","温和亲切，拼读简单"],
+["Remy","n","/ˈremi/ REM-ee","法语，拉丁语源意为“划桨者”","文艺 独立","小众 现代","法式时髦，辨识度高"],
+["Sasha","n","/ˈsɑːʃə/ SAH-shə","俄语，Alexander/Alexandra 昵称","外向 独立","小众 现代 国际职场","国际感强，好读好记"],
+["Blair","n","/bleər/ BLAIR","盖尔语，意为“平原、战场”","独立 理性","小众 简洁 国际职场","干练利落，职场感强"],
+["Drew","n","/druː/ DROO","威尔士语，意为“智者”","理性 独立","简洁 小众","短小干练，少撞名"]
+];
+
+var TRAITS = ["外向","沉稳","文艺","理性","阳光","独立","温柔","幽默"];
+var STYLES = ["经典","现代","小众","简洁","国际职场"];
+
+/* 常用汉字拼音表（姓名高频字），用于把中文名转成拼音音节做发音匹配 */
+var PINYIN_MAP = {};
+("王wang 李li 张zhang 刘liu 陈chen 杨yang 黄huang 周zhou 吴wu 徐xu 孙sun 胡hu 朱zhu 高gao 林lin 何he 郭guo 马ma 罗luo 梁liang 宋song 郑zheng 谢xie 韩han 唐tang 冯feng 于yu 董dong 萧xiao 程cheng 曹cao 袁yuan 邓deng 许xu 傅fu 沈shen 曾zeng 彭peng 吕lv 苏su 卢lu 蒋jiang 蔡cai 贾jia 丁ding 魏wei 薛xue 叶ye 阎yan 余yu 潘pan 杜du 戴dai 夏xia 钟zhong 汪wang 田tian 任ren 姜jiang 范fan 方fang 石shi 姚yao 谭tan 廖liao 邹zou 熊xiong 金jin 陆lu 郝hao 孔kong 白bai 崔cui 康kang 毛mao 邱qiu 秦qin 江jiang 史shi 顾gu 侯hou 邵shao 孟meng 龙long 万wan 段duan 雷lei 钱qian 汤tang 尹yin 黎li 易yi 常chang 武wu 莫mo 贺he 赖lai 龚gong 文wen 庞pang 樊fan 兰lan 殷yin 施shi 陶tao 洪hong 翟zhai 安an 颜yan 倪ni 严yan 牛niu 温wen 芦lu 季ji 俞yu 章zhang 鲁lu 葛ge 伍wu 韦wei 申shen 尤you 毕bi 聂nie 丛cong 焦jiao 向xiang 柳liu 邢xing 路lu 岳yue 齐qi 沿yan 梅mei 莫mo 庄zhuang 辛xin 管guan 祝zuo 左zuo 涂tu 谷gu 祁qi 时shi 舒shu 耿geng 牟mou 卜bu 路lu 詹zhan 关guan 苗miao 凌ling 费fei 纪ji 靳jin 盛sheng 童tong 欧ou 甄zhen 项xiang 曲qu 成cheng 游you 阳yang 裴pei 席xi 卫wei 查zha 屈qu 鲍bao 位wei 覃qin 霍huo 翁weng 隋sui 植zhi 甘gan 景jing 薄bo 厉li 麻ma 单shan 丛cong " +
+"伟wei 芳fang 娜na 敏min 静jing 磊lei 洋yang 艳yan 勇yong 杰jie 娟juan 涛tao 明ming 超chao 雪xue 霞xia 平ping 刚gang 桂gui 英ying 华hua 玉yu 萍ping 红hong 娥e 玲ling 芬fen 燕yan 彬bin 梅mei 鑫xin 波bo 宇yu 浩hao 凯kai 健jian 俊jun 峰feng 亮liang 晨chen 子zi 豪hao 嘉jia 欣xin 怡yi 涵han 雨yu 桐tong 梓zi 萱xuan 诗shi 语yu 梦meng 琪qi 瑶yao 璇xuan 妍yan 婧jing 颖ying 慧hui 婷ting 雯wen 倩qian 洁jie 琳lin 宁ning 佳jia 乐le 悦yue 彤tong 曦xi 晴qing 岚lan 雪xue 莹ying 瑞rui 祥xiang 宇yu 轩xuan 泽ze 昊hao 然ran 宸chen 睿rui 博bo 文wen 昊hao 子zi 墨mo 一yi 诺nuo 依yi 洛luo 辰chen 阳yang 皓hao 宇yu 哲zhe 皓hao 俊jun 楠nan 泽ze 瑞rui 霖lin 昊hao 宸chen 宇yu 泽ze 洋yang 昊hao 铭ming 泽ze 宇yu 晨chen 泽ze 霖lin 梓zi 豪hao 宇yu 轩xuan 泽ze 霖lin " +
+"晓xiao 小xiao 大da 天tian 海hai 山shan 川chuan 林lin 森sen 泉quan 溪xi 河he 湖hu 江jiang 洲zhou 岛dao 云yun 风feng 月yue 星xing 辰chen 光guang 辉hui 耀yao 照zhao 亮liang 明ming 朗lang 晴qing 阳yang 旭xu 晨chen 晓xiao 曙shu 东dong 南nan 西xi 北bei 中zhong 正zheng 平ping 安an 康kang 健jian 乐le 喜xi 欢huan 笑xiao 歌ge 舞wu 音yin 韵yun 琴qin 瑟se 笙sheng 簫xiao 笛di " +
+"思si 想xiang 念nian 忆yi 怀huai 慕mu 恋lian 爱ai 情qing 心xin 意yi 志zhi 愿yuan 梦meng 希xi 望wang 盼pan 期qi 待dai 守shou 护hu 佑you 福fu 禄lu 寿shou 禧xi 吉ji 祥xiang 瑞rui 庆qing 贺he 丰feng 盛sheng 昌chang 隆long 兴xing 旺wang 达da 通tong 顺shun 利li 成cheng 功gong 业ye 绩ji 勋xun 荣rong 誉yu 辉hui 煌huang " +
+"学xue 书shu 诗shi 词ci 赋fu 文wen 章zhang 墨mo 笔bi 纸zhi 砚yan 琴qin 棋qi 画hua 艺yi 才cai 智zhi 慧hui 聪cong 明ming 敏min 睿rui 哲zhe 贤xian 圣sheng 德de 仁ren 义yi 礼li 信xin 诚cheng 忠zhong 孝xiao 廉lian 耻chi 勇yong 毅yi 坚jian 强qiang 刚gang 毅yi 果guo 敢gan 当dang 担dan 任ren " +
+"春chun 夏xia 秋qiu 冬dong 梅mei 兰lan 竹zhu 菊ju 松song 柏bai 枫feng 桐tong 柳liu 杨yang 桃tao 李li 杏xing 梨li 枣zao 柿shi 橘ju 橙cheng 柚you 柠ning 檬meng 苹ping 果guo 瓜gua 豆dou 米mi 麦mai 稻dao 梁liang 谷gu 粟su 菽shu 麻ma 桑sang 榆yu 槐huai 樟zhang 楠nan 杉shan 桦hua 枫feng 梧wu 桐tong " +
+"一yi 二er 三san 四si 五wu 六liu 七qi 八ba 九jiu 十shi 百bai 千qian 万wan 亿yi 兆zhao 京jing 垓gai 秭zi 穰rang 沟gou 涧jian 正zheng 载zai 极ji 恒heng 河he 沙sha 阿a 僧seng 祇qi 那na 由you 他ta 不bu 可ke 思si 议yi 无wu 量liang 大da 数shu " +
+"子zi 涵han 轩xuan 宇yu 泽ze 皓hao 然ran 宸chen 睿rui 博bo 文wen 昊hao 子zi 墨mo 一yi 诺nuo 依yi 洛luo 辰chen 阳yang 皓hao 宇yu 哲zhe 俊jun 楠nan 瑞rui 霖lin 铭ming 晨chen 梓zi 豪hao 轩xuan " +
+"若ruo 兮xi 之zhi 乎hu 者zhe 也ye 矣yi 焉yan 哉zai 耳er 而er 且qie 或huo 亦yi 皆jie 俱ju 咸xian 悉xi 尽jin 全quan 完wan 整zheng 齐qi 备bei 具ju 有you 无wu 非fei 弗fu 勿wu 毋wu 莫mo 匪fei 靡mi 罔wang " +
+"清qing 澄cheng 澈che 净jing 纯chun 真zhen 善shan 美mei 丽li 秀xiu 雅ya 娴xian 淑shu 婉wan 柔rou 顺shun 和he 平ping 安an 宁ning 静jing 怡yi 悦yue 欣xin 喜xi 乐le 欢huan 笑xiao 歌ge 舞wu " +
+"刚gang 强qiang 勇yong 猛meng 威wei 武wu 雄xiong 壮zhuang 健jian 康kang 魁kui 梧wu 伟wei 岸an 挺ting 拔ba 英ying 俊jun 潇xiao 洒sa 风feng 流liu 倜ti 傥tang 玉yu 树shu 临lin 风feng " +
+"远yuan 飞fei 翔xiang 驰chi 骏jun 骁xiao 骋cheng 驰chi 奔ben 腾teng 跃yue 超chao 越yue 卓zhuo 杰jie 俊jun 彦yan 彬bin 斌bin 文wen 武wu 斌bin 彬bin 彦yan 俊jun 杰jie 卓zhuo 越yue 超chao 跃yue 腾teng 奔ben 驰chi 骋cheng 骁xiao 骏jun 翔xiang 飞fei 远yuan 赵zhao 亮liang 曼man 渊yuan 以yi 安an 以yi 宁ning 沈shen 曼man 范fan 渊yuan 周zhou 以yi 安an 沈shen 曼man"
+).split(/\s+/).forEach(function (tok) {
+  if (tok.length >= 2) PINYIN_MAP[tok.charAt(0)] = tok.slice(1);
+});
+
+/* 把输入拆成拼音音节：汉字查表，拉丁字母按空格/音节切分 */
+var SYLLABLES = ["zhuang","chuang","shuang","zhang","chang","shang","zheng","cheng","sheng","zhong","chong","zhuan","chuan","shuan","zhuai","chuai","shuai","xiong","qiong","jiong","liang","qiang","xiang","jiang","niang","huang","guang","kuang","zhuang","zhuo","chuo","shuo","zhao","chao","shao","zhan","chan","shan","zhei","chei","shei","zhen","chen","shen","zhou","chou","shou","zhai","chai","shai","zhu","chu","shu","zhi","chi","shi","zha","cha","sha","zhe","che","she","zhu","bian","pian","mian","dian","tian","nian","lian","jian","qian","xian","biao","piao","miao","diao","tiao","niao","liao","jiao","qiao","xiao","bie","pie","mie","die","tie","nie","lie","jie","qie","xie","bin","pin","min","din","tin","nin","lin","jin","qin","xin","bing","ping","ming","ding","ting","ning","ling","jing","qing","xing","bo","po","mo","fo","de","te","ne","le","ge","ke","he","ba","pa","ma","fa","da","ta","na","la","ga","ka","ha","zha","bi","pi","mi","di","ti","ni","li","ji","qi","xi","bu","pu","mu","fu","du","tu","nu","lu","gu","ku","hu","ju","qu","xu","yu","lv","nv","wang","yang","jiang","liang","zhang","huang","cheng","sheng","ming","ying","ling","jing","qing","xing","ping","ning","ting","ding","bing","feng","meng","peng","teng","geng","heng","dong","tong","nong","long","gong","kong","hong","song","rong","cong","zong","xiong","qiong","jiong","yun","jun","qun","xun","wen","fen","men","ben","pen","ren","sen","gen","ken","hen","wan","fan","man","dan","tan","nan","lan","gan","kan","han","ran","san","zan","can","yuan","juan","quan","xuan","huan","guan","kuan","duan","tuan","nuan","luan","suan","zuan","cuan","wei","fei","mei","lei","gei","hei","shei","zhei","wai","guai","kuai","huai","shuai","chuai","zhuai","ai","ei","ao","ou","an","en","ang","eng","er","yi","ya","ye","yao","you","yan","yin","yang","ying","yong","wu","wa","wo","wai","wei","wan","wen","wang","weng","yu","yue","yuan","yun"];
+
+SYLLABLES.sort(function (a, b) { return b.length - a.length; });
+function inputToSyllables(text) {
+  var out = [];
+  if (!text) return out;
+  var tokens = text.trim().toLowerCase().split(/[\s,，、]+/).filter(Boolean);
+  tokens.forEach(function (tok) {
+    var buf = "";
+    function flushBuf() {
+      var s = buf.replace(/[^a-z]/g, "");
+      buf = "";
+      while (s.length) {
+        var matched = null;
+        for (var i = 0; i < SYLLABLES.length; i++) {
+          if (s.indexOf(SYLLABLES[i]) === 0) { matched = SYLLABLES[i]; break; }
+        }
+        if (!matched) { out.push(s); break; }
+        out.push(matched);
+        s = s.slice(matched.length);
+      }
+    }
+    for (var i = 0; i < tok.length; i++) {
+      var ch = tok.charAt(i);
+      if (/[a-z]/.test(ch)) { buf += ch; }
+      else if (PINYIN_MAP[ch]) { flushBuf(); out.push(PINYIN_MAP[ch]); }
+      /* 识别不了的汉字直接跳过，不猜 */
+    }
+    flushBuf();
+  });
+  return out;
+}
+
+function commonPrefix(a, b) {
+  var n = Math.min(a.length, b.length), i = 0;
+  while (i < n && a.charAt(i) === b.charAt(i)) i++;
+  return i;
+}
+
+function hashCode(s) {
+  var h = 0;
+  for (var i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+  return Math.abs(h);
+}
+
+/* 核心打分：性别过滤 + 性格 + 风格 + 拼音发音亲近度 */
+function recommend(opts) {
+  var syllables = inputToSyllables(opts.name || "");
+  var given = syllables.length > 1 ? syllables.slice(1) : syllables;
+  var surname = syllables.length > 1 ? syllables[0] : null;
+  var scored = NAMES.filter(function (n) {
+    if (opts.gender === "f") return n[1] === "f" || n[1] === "n";
+    if (opts.gender === "m") return n[1] === "m" || n[1] === "n";
+    return n[1] === "n";
+  }).map(function (n) {
+    var name = n[0], lower = name.toLowerCase();
+    var traits = n[4].split(" "), styles = n[5].split(" ");
+    var score = 0, reasons = [];
+    var hitTraits = (opts.traits || []).filter(function (t) { return traits.indexOf(t) >= 0; });
+    score += hitTraits.length * 12;
+    if (hitTraits.length) reasons.push("性格对得上：" + hitTraits.join("、"));
+    if (opts.style && styles.indexOf(opts.style) >= 0) {
+      score += 16;
+      reasons.push("符合你选的「" + opts.style + "」风格");
+    }
+    /* 发音亲近度：名字（given name）音节权重高于姓氏 */
+    var soundNote = null, soundScore = 0;
+    given.forEach(function (syl) {
+      if (syl.length >= 3 && lower.indexOf(syl) === 0) { soundScore = Math.max(soundScore, 40); soundNote = "开头就和「" + syl + "」同音，念起来像你的名字"; }
+      else if (syl.length >= 3 && lower.indexOf(syl) > 0) { soundScore = Math.max(soundScore, 28); soundNote = soundNote || "名字里藏着「" + syl + "」的音"; }
+      else if (commonPrefix(lower, syl) >= 3) { soundScore = Math.max(soundScore, 30); soundNote = soundNote || "和「" + syl + "」开头几个音很像"; }
+      else if (commonPrefix(lower, syl) >= 2) { soundScore = Math.max(soundScore, 22); soundNote = soundNote || "和「" + syl + "」开头音节相近"; }
+      else if (lower.charAt(0) === syl.charAt(0)) { soundScore = Math.max(soundScore, 13); soundNote = soundNote || "首字母和「" + syl + "」同为 " + syl.charAt(0).toUpperCase(); }
+    });
+    if (surname && surname.length >= 2 && lower.indexOf(surname) === 0 && soundScore < 20) {
+      soundScore = 20;
+      soundNote = "开头和姓氏拼音「" + surname + "」同音";
+    } else if (surname && lower.charAt(0) === surname.charAt(0) && soundScore < 8) {
+      soundScore = 8;
+      soundNote = soundNote || "首字母与姓氏拼音 " + surname + " 相同";
+    }
+    score += soundScore;
+    if (soundNote) reasons.unshift(soundNote);
+    if (opts.style === "小众" && /热门|榜首/.test(n[6])) score -= 14;
+    if (opts.style === "国际职场" && styles.indexOf("国际职场") >= 0) score += 4;
+    if (styles.indexOf("国际职场") >= 0) score += 3;
+    if (styles.indexOf("经典") >= 0) score += 2;
+    if (styles.indexOf("简洁") >= 0) score += 2;
+    /* 轻微确定性扰动：同一输入结果稳定，换一批时靠 offset 轮换 */
+    score += (hashCode(name + "|" + (opts.name || "") + "|" + opts.gender) % 7) * 0.6;
+    if (!reasons.length) reasons.push("好读好拼，放在课堂和正式场合都不违和");
+    return { name: name, gender: n[1], pron: n[2], meaning: n[3], traits: traits, styles: styles, pop: n[6], score: score, sound: soundScore, why: reasons.join("；") + "。" };
+  });
+  scored.sort(function (a, b) { return b.score - a.score; });
+  /* 取前 24 名做候选池，换一批时轮换；同一首字母最多 3 个，避免一排同字母 */
+  var pool = scored.slice(0, 24);
+  var offset = (opts.batch || 0) % Math.max(1, pool.length);
+  var rotated = pool.slice(offset).concat(pool.slice(0, offset));
+  var picked = [], initialCount = {};
+  for (var i = 0; i < rotated.length && picked.length < 12; i++) {
+    var ini = rotated[i].name.charAt(0);
+    if ((initialCount[ini] || 0) >= 3) continue;
+    initialCount[ini] = (initialCount[ini] || 0) + 1;
+    picked.push(rotated[i]);
+  }
+  /* 保证发音相近的名字能进榜：最多补 3 个高发音分但未入选者，替换榜尾 */
+  if (syllables.length) {
+    var soundBest = scored.filter(function (r) { return r.sound >= 20 && picked.indexOf(r) < 0; })
+      .sort(function (a, b) { return b.sound - a.sound || b.score - a.score; }).slice(0, 3);
+    soundBest.forEach(function (r, k) {
+      if (picked.length >= 12) picked[picked.length - 1 - k] = r;
+      else picked.push(r);
+    });
+  }
+  for (var j = 0; j < rotated.length && picked.length < 8; j++) {
+    if (picked.indexOf(rotated[j]) < 0) picked.push(rotated[j]);
+  }
+  return { syllables: syllables, results: picked };
+}
+
+/* ---------- UI ---------- */
+var state = { gender: "n", traits: [], style: "", batch: 0 };
+
+function buildChips(elId, items, multi, onChange) {
+  var el = document.getElementById(elId);
+  items.forEach(function (item) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = item;
+    b.addEventListener("click", function () {
+      if (multi) {
+        b.classList.toggle("on");
+        onChange(Array.prototype.map.call(el.querySelectorAll(".chip.on"), function (c) { return c.textContent; }));
+      } else {
+        var wasOn = b.classList.contains("on");
+        Array.prototype.forEach.call(el.querySelectorAll(".chip"), function (c) { c.classList.remove("on"); });
+        if (!wasOn) b.classList.add("on");
+        onChange(wasOn ? "" : item);
+      }
+    });
+    el.appendChild(b);
+  });
+}
+
+if (typeof document !== "undefined") {
+  buildChips("traitChips", TRAITS, true, function (v) { state.traits = v; });
+  buildChips("styleChips", STYLES, false, function (v) { state.style = v; });
+  Array.prototype.forEach.call(document.querySelectorAll("#genderSeg button"), function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(document.querySelectorAll("#genderSeg button"), function (x) { x.classList.remove("on"); });
+      b.classList.add("on");
+      state.gender = b.getAttribute("data-v");
+    });
+  });
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function render() {
+    var input = document.getElementById("cnName").value;
+    var out = recommend({ name: input, gender: state.gender, traits: state.traits, style: state.style, batch: state.batch });
+    var genderLabel = state.gender === "f" ? "女生" : state.gender === "m" ? "男生" : "中性";
+    document.getElementById("resultTitle").textContent = "为你推荐的" + genderLabel + "英文名";
+    var desc = [];
+    if (out.syllables.length) desc.push("已识别拼音：" + out.syllables.join(" ") + "，优先挑发音相近的");
+    if (state.traits.length) desc.push("性格：" + state.traits.join("、"));
+    if (state.style) desc.push("风格：" + state.style);
+    document.getElementById("resultDesc").textContent = desc.length ? desc.join(" · ") + "。点「换一批」看其他候选。" : "按好读、不过时优先排序。选上性格和风格，推荐会更贴合。";
+    document.getElementById("resultGrid").innerHTML = out.results.map(function (r, idx) {
+      var tags = r.traits.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") +
+        r.styles.map(function (s) { return '<span class="tag style">' + esc(s) + "</span>"; }).join("");
+      return '<article class="name-card">' +
+        '<div class="name-head"><span class="nm">' + esc(r.name) + '</span><span class="rank">推荐 ' + (idx + 1) + "</span></div>" +
+        '<div class="pron">' + esc(r.pron) + "</div>" +
+        '<div class="meaning">' + esc(r.meaning) + "</div>" +
+        '<div class="why">为什么适合你：' + esc(r.why) + "</div>" +
+        '<div class="pop">流行度：' + esc(r.pop) + "</div>" +
+        '<div class="tags">' + tags + "</div>" +
+        '<div class="card-actions"><button type="button" class="mini" data-copy="' + esc(r.name) + '">复制名字</button>' +
+        '<button type="button" class="mini" data-say="' + esc(r.name) + '">朗读发音</button></div>' +
+        "</article>";
+    }).join("");
+    document.getElementById("results").style.display = "block";
+    document.getElementById("moreBtn").style.display = "";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (b) {
+      b.addEventListener("click", function () {
+        var t = b.getAttribute("data-copy");
+        function done() { b.textContent = "已复制"; setTimeout(function () { b.textContent = "复制名字"; }, 1500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, done);
+        else done();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-say]"), function (b) {
+      b.addEventListener("click", function () {
+        try {
+          var u = new SpeechSynthesisUtterance(b.getAttribute("data-say"));
+          u.lang = "en-US"; u.rate = 0.85;
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+        } catch (e) { /* 浏览器不支持朗读时静默 */ }
+      });
+    });
+  }
+
+  document.getElementById("goBtn").addEventListener("click", function () {
+    state.batch = 0;
+    render();
+    document.getElementById("results").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  document.getElementById("moreBtn").addEventListener("click", function () {
+    state.batch += 12;
+    render();
+  });
+  document.getElementById("cnName").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") document.getElementById("goBtn").click();
+  });
+}
+
+/* 供本地测试导出（浏览器中无副作用） */
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = { NAMES: NAMES, recommend: recommend, inputToSyllables: inputToSyllables };
+}
+</script>
+<footer style="text-align:center;padding:24px;color:#667;font-size:13px">Open source on <a href="https://github.com/TVboxorg/english-name-generator">GitHub</a> · Live demo: <a href="https://www.lxs.net/english-name.php">lxs.net/english-name.php</a></footer>
+</body>
+</html>
